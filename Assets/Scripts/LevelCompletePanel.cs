@@ -1,0 +1,26 @@
+﻿using System.Collections.Generic;
+using Game;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class LevelCompletePanel : ShowHidable
+{
+    [SerializeField] private Text _toastTxt;
+    [SerializeField]private List<string> _toasts = new List<string>();
+
+    protected override void OnShowCompleted()
+    {
+        base.OnShowCompleted();
+        _toastTxt.text = _toasts.GetRandom();
+        _toastTxt.gameObject.SetActive(true);
+
+        //AdsManager.ShowOrPassAdsIfCan();
+    }
+
+
+    public void OnClickContinue()
+    {
+        adMobScript.instance.showInterstitialAd();
+        UIManager.Instance.LoadNextLevel();
+    }
+}

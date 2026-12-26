@@ -1,0 +1,35 @@
+﻿using UnityEngine;
+using UnityEngine.UI;
+
+public class ConsentPanel : ShowHidable
+{
+
+    [SerializeField] private Button _privatePolicyBtn;
+
+
+    private void Awake()
+    {
+        _privatePolicyBtn.gameObject.SetActive(GameSettings.Default.PrivatePolicySetting.enable);
+    }
+
+
+    public void OnClickYes()
+    {
+        //AdsManager.ConsentActive = true;
+        //AdsManager.Instance.Init();
+        Hide();
+        this.gameObject.transform.localScale = Vector3.zero;
+    }
+
+    public void OnClickPrivacy()
+    {
+        Application.OpenURL("https://gameacts.wordpress.com/privatepolicy/?frame-nonce=1fdfdb8229");
+    }
+
+    public void OnClickNo()
+    {
+        //AdsManager.ConsentActive = false;
+        //AdsManager.Instance.Init();
+        Hide();
+    }
+}
