@@ -1,5 +1,7 @@
 # Ball Sort
 
+▶️ **[Play the WebGL demo](https://ahsan-rana007.github.io/Ball-sort/)**
+
 A relaxing colour-sorting puzzle game built in Unity. Tap a holder to pick up the top ball and drop it into another holder, sorting every colour into its own holder to complete the level.
 
 ## Gameplay / Features
